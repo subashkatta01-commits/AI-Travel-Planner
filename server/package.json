@@ -1,0 +1,20 @@
+{
+  "name": "ai-trip-planner-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js + Express backend for the AI Trip Planner (MongoDB + Gemini AI + Geoapify)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "axios": "^1.8.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.5.0",
+    "express": "^4.21.0",
+    "mongoose": "^8.11.0"
+  }
+}

@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --color-wander-bg: #fbfaf5;
+  --color-wander-ink: #0f172a;
+  --color-wander-muted: #64748b;
+  --color-wander-border: #e2e8f0;
+  --color-wander-primary: #1e3a8a;
+  --color-wander-primary-hover: #1e40af;
+  --color-wander-accent: #d97706;
+  --color-wander-success: #059669;
+  --color-wander-success-hover: #047857;
+  --color-wander-error: #dc2626;
+}
+
+:root {
+  --primary: #1e3a8a;
+  --primary-dark: #1e40af;
+  --accent: #d97706;
+}
+
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Make sure maps render at a sensible default height */
+#map,
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Custom form controls */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Stepper */
+.stepper-step {
+  position: relative;
+}
+.stepper-step::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: #e5e7eb;
+  z-index: 0;
+}
+.stepper-step:last-child::after {
+  display: none;
+}
+
+/* Map pin */
+.trip-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.45);
+  user-select: none;
+}
+.pin-origin { background: #0b6efd; }
+.pin-dest { background: #dc2626; }
+.pin-hotel { background: #059669; }
+.pin-food { background: #b45309; }
+.pin-attraction { background: #7c3aed; }
+.pin-waypoint { background: #64748b; }
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.badge-verified {
+  background: #dcfce7;
+  color: #166534;
+}
+.badge-estimate {
+  background: #fef9c3;
+  color: #713f12;
+}
+.badge-unavailable {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+/* Expense card */
+.expense-card {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes slideInFromTop {
+  from { opacity: 0; transform: translateY(-12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.slide-in-from-top-4 {
+  animation: slideInFromTop 0.3s ease-out forwards;
+}
+
+@keyframes zoomIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+.zoom-in {
+  animation: zoomIn 0.3s ease-out forwards;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f8fafc; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
